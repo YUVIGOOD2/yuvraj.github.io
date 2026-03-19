@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Y Milk - Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Carter+One&family=Poppins:wght@400;600&family=Bangers&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#ded6cc;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.logo .y{
+font-family:'Barlow Condensed', sans-serif;
+font-size:45px;
+color:#2aa69a;
+}
+
+.logo .milk{
+font-family:'Carter One', cursive;
+font-size:35px;
+color:#2aa69a;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+background:white;
+padding:10px 30px;
+border-radius:20px;
+border:2px solid black;
+color:black;
+font-weight:600;
+box-shadow:0 5px 0 #2aa69a;
+}
+
+.cart a{
+font-size:28px;
+text-decoration: none;
+}
+#cartCount{
+background:red;
+color:white;
+padding:2px 6px;
+border-radius:50%;
+font-size:12px;
+margin-left:4px;
+}
+
+/* HERO */
+
+.hero{
+width:80%;
+margin:40px auto;
+background:#2aa69a;
+padding:40px;
+border-radius:15px;
+text-align:center;
+}
+
+.hero h1{
+font-family:'Bangers', cursive;
+font-size:65px;
+margin:0;
+}
+
+/* PRODUCTS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:40px;
+padding:80px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+padding:10px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.price{
+color:#2aa69a;
+font-weight:bold;
+}
+
+.add-btn{
+padding:8px 20px;
+border-radius:20px;
+border:2px solid black;
+background:white;
+box-shadow:0 5px 0 #2aa69a;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+border-top:3px solid black;
+padding:30px;
+}
+
+.footer-container{
+display:flex;
+justify-content:space-between;
+}
+
+.copy{
+text-align:center;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+<span class="y">Y</span>
+<span class="milk">milk</span>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html">home</a></li>
+<li><a href="contect.html">contact</a></li>
+<li><a href="help.html">help</a></li>
+<div id="userBox"></div>
+</ul>
+</nav>
+
+<div class="cart">
+<a href="cart.html">
+🛒 <span id="cartCount">0</span>
+</a>
+</div>
+
+</header>
+<script>
+
+let user = JSON.parse(localStorage.getItem("currentUser"));
+
+let box = document.getElementById("userBox");
+
+if(user){
+box.innerHTML = `
+👤 ${user.name}
+<button onclick="logout()">Logout</button>
+`;
+}else{
+box.innerHTML = `
+<a href="user-login.html">Login</a>
+`;
+}
+
+function logout(){
+localStorage.removeItem("currentUser");
+location.reload();
+}
+
+</script>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let count = 0;
+
+cart.forEach(item=>{
+count += item.qty || 1;
+});
+
+let cartCount = document.getElementById("cartCount");
+
+if(cartCount){
+cartCount.innerText = count;
+}
+
+</script>
+
+<section class="hero">
+<h1>Our Best Selling Products</h1>
+</section>
+
+
+<section class="products" id="productList"></section>
+
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+<p><b>Tagline:</b> Fresh & Pure Dairy Products</p>
+<p>“Y Milk provides fresh and pure milk directly from farms to your home.”</p>
+<p>📍 Rajasthan, India</p>
+</div>
+
+</div>
+
+<p class="copy">© 2026 Y Milk | All Rights Reserved</p>
+
+</footer>
+
+
+<script>
+
+let products = [
+
+{name:"Fresh Milk",price:60,img:"milk.png"},
+{name:"Paneer",price:200,img:"paneer.png"},
+{name:"Butter",price:120,img:"butter.png"},
+{name:"Curd",price:80,img:"curd.png"},
+{name:"Ghee",price:550,img:"ghee.png"},
+{name:"Chocolate Milk",price:90,img:"chocloate milk.png"},
+{name:"Milkshake",price:110,img:"milkshak.png"},
+{name:"Milk Powder",price:350,img:"milkpowder.png"}
+
+];
+
+let container=document.getElementById("productList");
+
+products.forEach(p=>{
+
+let card=document.createElement("div");
+
+card.className="card";
+
+card.innerHTML=`
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p class="price">₹${p.price}</p>
+<button class="add-btn" onclick="addToCart('${p.name}',${p.price})">
+Add to Cart
+</button>
+`;
+
+container.appendChild(card);
+
+});
+
+
+function addToCart(name,price){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({name:name,price:price,qty:1});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(name+" added to cart");
+
+}
+
+</script>
+
+</body>
+</html>

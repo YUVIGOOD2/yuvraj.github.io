@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Checkout - Y Milk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Carter+One&family=Poppins:wght@400;600&family=Bangers&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#ded6cc;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.logo .y{
+font-family:'Barlow Condensed', sans-serif;
+font-size:45px;
+color:#2aa69a;
+}
+
+.logo .milk{
+font-family:'Carter One', cursive;
+font-size:35px;
+color:#2aa69a;
+}
+
+/* HERO */
+
+.hero{
+width:70%;
+margin:40px auto;
+background:#2aa69a;
+padding:40px;
+border-radius:15px;
+text-align:center;
+}
+
+.hero h1{
+font-family:'Bangers', cursive;
+font-size:60px;
+margin:0;
+}
+
+/* FORM */
+
+.checkout-container{
+width:60%;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.checkout-container h2{
+text-align:center;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:2px solid #ccc;
+font-size:16px;
+}
+
+textarea{
+resize:none;
+height:100px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:10px;
+border-radius:20px;
+border:2px solid black;
+background:white;
+font-weight:bold;
+box-shadow:0 5px 0 #2aa69a;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+border-top:3px solid black;
+padding:30px;
+text-align:center;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+<span class="y">Y</span>
+<span class="milk">milk</span>
+</div>
+<div id="userBox"></div>
+</header>
+
+
+<section class="hero">
+<h1>CHECKOUT</h1>
+</section>
+
+
+<div class="checkout-container">
+
+<h2>Delivery Details</h2>
+<h3>Your Order</h3>
+
+<h3>Order ID: <span id="orderID"></span></h3>
+<div id="orderSummary"></div>
+
+<h3>Total: ₹<span id="orderTotal">0</span></h3>
+
+<form onsubmit="placeOrder(event)">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<textarea placeholder="Delivery Address" required></textarea>
+
+<button type="submit">Place Order</button>
+<button onclick="payUPI()">Pay with UPI</button>
+<button onclick="orderWhatsApp()">Order on WhatsApp</button>
+
+</form>
+
+</div>
+<script>
+
+let user = JSON.parse(localStorage.getItem("currentUser"));
+
+let box = document.getElementById("userBox");
+
+if(user){
+box.innerHTML = `
+👤 ${user.name}
+<button onclick="logout()">Logout</button>
+`;
+}else{
+box.innerHTML = `
+<a href="user-login.html">Login</a>
+`;
+}
+
+function logout(){
+localStorage.removeItem("currentUser");
+location.reload();
+}
+
+</script>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let summary = document.getElementById("orderSummary");
+
+let total = 0;
+
+// Order ID
+let orderID = "YM" + Math.floor(Math.random()*100000);
+document.getElementById("orderID").innerText = orderID;
+
+// Order Summary
+cart.forEach(item => {
+
+let div = document.createElement("div");
+
+let qty = item.qty || 1;
+
+div.innerText = item.name + " x " + qty + " = ₹" + (item.price * qty);
+
+summary.appendChild(div);
+
+total += item.price * qty;
+
+});
+
+document.getElementById("orderTotal").innerText = total;
+
+
+// Place Order
+function placeOrder(e){
+
+e.preventDefault();
+
+let name = document.querySelector("input[type='text']").value;
+let phone = document.querySelector("input[type='tel']").value;
+let address = document.querySelector("textarea").value;
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+let newOrder = {
+id: orderID,
+name: name,
+phone: phone,
+address: address,
+items: cart
+};
+
+orders.push(newOrder);
+
+localStorage.setItem("orders", JSON.stringify(orders));
+
+localStorage.removeItem("cart");
+
+alert("Order Placed! ID: " + orderID);
+
+window.location.href="./1.html";   // home page
+
+}
+
+
+// UPI Payment
+function payUPI(){
+
+let total = document.getElementById("orderTotal").innerText;
+
+let upi = "upi://pay?pa=yourupi@upi&pn=YMilk&am="+total;
+
+window.location.href = upi;
+
+}
+
+
+// WhatsApp Order
+function orderWhatsApp(){
+
+let msg = "New Milk Order:%0A";
+
+cart.forEach(item=>{
+msg += item.name + " x " + (item.qty||1) + "%0A";
+});
+
+msg += "%0ATotal: ₹"+total;
+
+let phone = "91XXXXXXXXXX";
+
+window.open("https://wa.me/"+phone+"?text="+msg);
+
+}
+
+</script>
+
+
+
+
+
+
+
+
+<footer>
+<p>© 2026 Y Milk | All Rights Reserved</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Cart - Y Milk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Carter+One&family=Poppins:wght@400;600&family=Bangers&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#ded6cc;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+nav a:hover{
+transform:translateY(2px);
+box-shadow:0 2px 0 #2aa69a;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.logo .y{
+font-family:'Barlow Condensed', sans-serif;
+font-size:45px;
+color:#2aa69a;
+}
+
+.logo .milk{
+font-family:'Carter One', cursive;
+font-size:35px;
+color:#2aa69a;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+background:white;
+padding:10px 30px;
+border-radius:20px;
+border:2px solid black;
+color:black;
+font-weight:600;
+box-shadow:0 5px 0 #2aa69a;
+}
+
+.hero{
+width:70%;
+margin:40px auto;
+background:#2aa69a;
+padding:40px;
+border-radius:15px;
+text-align:center;
+}
+
+.hero h1{
+font-family:'Bangers', cursive;
+font-size:60px;
+margin:0;
+}
+
+.cart-container{
+width:80%;
+margin:auto;
+padding:40px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th, td{
+padding:15px;
+border-bottom:1px solid #ccc;
+text-align:center;
+}
+
+.checkout{
+margin-top:30px;
+text-align:right;
+}
+
+button{
+padding:12px 30px;
+border-radius:20px;
+border:2px solid black;
+background:white;
+font-weight:bold;
+box-shadow:0 5px 0 #2aa69a;
+cursor:pointer;
+}
+
+footer{
+border-top:3px solid black;
+padding:30px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+<span class="y">Y</span>
+<span class="milk">milk</span>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html">home</a></li>
+<li><a href="product.html">product</a></li>
+<li><a href="contect.html">contact</a></li>
+<li><a href="help.html">help</a></li>
+
+<div id="userBox"></div>
+</ul></nav>
+
+</header>
+
+
+<section class="hero">
+<h1>YOUR CART</h1>
+</section>
+
+
+<section class="cart-container">
+
+<table id="cartTable">
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+<th>Remove</th>
+</tr>
+</table>
+
+<div class="checkout">
+
+<h3>Total: <span class="total">₹0</span></h3>
+
+<button onclick="window.location.href='checkout.html'">
+Proceed to Checkout
+</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("currentUser"));
+
+let box = document.getElementById("userBox");
+
+if(user){
+box.innerHTML = `
+👤 ${user.name}
+<button onclick="logout()">Logout</button>
+`;
+}else{
+box.innerHTML = `
+<a href="user-login.html">Login</a>
+`;
+}
+
+function logout(){
+localStorage.removeItem("currentUser");
+location.reload();
+}
+
+</script>
+
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let table = document.getElementById("cartTable");
+
+let total = 0;
+
+function updateCart(){
+
+table.innerHTML = `
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+<th>Remove</th>
+</tr>
+`;
+
+total = 0;
+
+cart.forEach((item,index)=>{
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = item.name;
+row.insertCell(1).innerText = "₹"+item.price;
+
+// Quantity
+let qtyCell = row.insertCell(2);
+
+let minus = document.createElement("button");
+minus.innerText="-";
+
+let qty = document.createElement("span");
+qty.innerText = item.qty || 1;
+
+let plus = document.createElement("button");
+plus.innerText="+";
+
+minus.onclick=function(){
+
+if(item.qty>1){
+item.qty--;
+}
+
+saveCart();
+
+};
+
+plus.onclick=function(){
+
+item.qty = (item.qty || 1)+1;
+
+saveCart();
+
+};
+
+qtyCell.append(minus,qty,plus);
+
+// Total price
+let itemTotal = item.price * (item.qty || 1);
+
+row.insertCell(3).innerText = "₹"+itemTotal;
+
+total += itemTotal;
+
+// Remove button
+let removeBtn=document.createElement("button");
+
+removeBtn.innerText="Remove";
+
+removeBtn.onclick=function(){
+
+cart.splice(index,1);
+
+saveCart();
+
+};
+
+row.insertCell(4).appendChild(removeBtn);
+
+});
+
+document.querySelector(".total").innerText="₹"+total;
+
+}
+
+function saveCart(){
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+updateCart();
+
+}
+
+updateCart();
+
+</script>
+<footer>
+
+<p>© 2026 Y Milk | All Rights Reserved</p>
+
+</footer>
+</body>
+</html>

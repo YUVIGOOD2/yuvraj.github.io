@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Help - Y Milk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Carter+One&family=Poppins:wght@400;600&family=Bangers&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#ded6cc;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.logo .y{
+font-family:'Barlow Condensed', sans-serif;
+font-size:45px;
+color:#2aa69a;
+}
+
+.logo .milk{
+font-family:'Carter One', cursive;
+font-size:35px;
+color:#2aa69a;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+background:white;
+padding:10px 30px;
+border-radius:20px;
+border:2px solid black;
+color:black;
+font-weight:600;
+box-shadow:0 5px 0 #2aa69a;
+}
+
+/* HERO */
+
+.hero{
+width:70%;
+margin:40px auto;
+background:#2aa69a;
+padding:40px;
+border-radius:15px;
+text-align:center;
+}
+
+.hero h1{
+font-family:'Bangers', cursive;
+font-size:60px;
+margin:0;
+}
+
+/* FAQ */
+
+.faq{
+width:70%;
+margin:auto;
+padding:40px;
+}
+
+.question{
+background:#2aa69a;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.answer{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+display:none; /* hidden by default */
+}
+
+/* SUPPORT */
+
+.support{
+text-align:center;
+padding:40px;
+}
+
+button{
+padding:10px 30px;
+border-radius:20px;
+border:2px solid black;
+background:white;
+font-weight:bold;
+box-shadow:0 5px 0 #2aa69a;
+cursor:pointer;
+}
+
+button:hover{
+transform:translateY(2px);
+box-shadow:0 2px 0 #2aa69a;
+}
+
+/* FOOTER */
+
+footer{
+border-top:3px solid black;
+padding:30px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+<span class="y">Y</span>
+<span class="milk">milk</span>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html">home</a></li>
+<li><a href="product.html">product</a></li>
+<li><a href="contect.html">contact</a></li>
+<div id="userBox"></div>
+</ul>
+</nav>
+
+</header>
+
+
+<section class="hero">
+<h1>HELP & SUPPORT</h1>
+</section>
+<script>
+
+let user = JSON.parse(localStorage.getItem("currentUser"));
+
+let box = document.getElementById("userBox");
+
+if(user){
+box.innerHTML = `
+👤 ${user.name}
+<button onclick="logout()">Logout</button>
+`;
+}else{
+box.innerHTML = `
+<a href="user-login.html">Login</a>
+`;
+}
+
+function logout(){
+localStorage.removeItem("currentUser");
+location.reload();
+}
+
+</script>
+
+<section class="faq">
+
+<div class="question" onclick="toggleFAQ(this)">How can I order milk?</div>
+<div class="answer">You can order milk from our product page and choose your preferred quantity.</div>
+
+<div class="question" onclick="toggleFAQ(this)">What is the delivery time?</div>
+<div class="answer">Milk is delivered every morning between 6 AM - 9 AM.</div>
+
+<div class="question" onclick="toggleFAQ(this)">Can I cancel my order?</div>
+<div class="answer">Yes, you can cancel your order before delivery time.</div>
+
+<div class="question" onclick="toggleFAQ(this)">How can I contact support?</div>
+<div class="answer">You can contact us via phone or email listed below.</div>
+
+</section>
+
+
+<section class="support">
+
+<h3>Need More Help?</h3>
+
+<p>📞 +91 7877744797</p>
+<p>✉ support@ymilk.com</p>
+
+<button onclick="contactSupport()">Contact Support</button>
+
+</section>
+
+
+<footer>
+<p>© 2026 Y Milk | All Rights Reserved</p>
+</footer>
+
+
+<script>
+
+// FAQ toggle
+function toggleFAQ(el){
+
+let ans = el.nextElementSibling;
+
+ans.style.display = 
+ans.style.display === "block" ? "none" : "block";
+
+}
+
+
+// WhatsApp Support
+function contactSupport(){
+
+let phone = "7877744797"; 
+
+let msg = "Hello, I need help with Y Milk";
+
+window.open(`https://wa.me/${phone}?text=${msg}`);
+
+}
+
+</script>
+
+</body>
+</html>

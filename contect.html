@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Contact - Y Milk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Carter+One&family=Poppins:wght@400;600&family=Bangers&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#ded6cc;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.logo .y{
+font-family:'Barlow Condensed', sans-serif;
+font-size:45px;
+color:#2aa69a;
+}
+
+.logo .milk{
+font-family:'Carter One', cursive;
+font-size:35px;
+color:#2aa69a;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+background:white;
+padding:10px 30px;
+border-radius:20px;
+border:2px solid black;
+color:black;
+font-weight:600;
+box-shadow:0 5px 0 #2aa69a;
+}
+
+/* HERO */
+
+.hero{
+width:70%;
+margin:40px auto;
+background:#2aa69a;
+padding:40px;
+border-radius:15px;
+text-align:center;
+}
+
+.hero h1{
+font-family:'Bangers', cursive;
+font-size:60px;
+margin:0;
+}
+
+/* CONTACT SECTION */
+
+.contact-container{
+display:flex;
+justify-content:center;
+gap:60px;
+padding:80px;
+flex-wrap:wrap;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input, textarea{
+padding:12px;
+border-radius:10px;
+border:2px solid black;
+width:280px;
+font-size:14px;
+}
+
+textarea{
+height:100px;
+resize:none;
+}
+
+button{
+padding:10px;
+border-radius:20px;
+border:2px solid black;
+background:white;
+font-weight:bold;
+box-shadow:0 5px 0 #2aa69a;
+cursor:pointer;
+}
+
+button:hover{
+transform:translateY(2px);
+box-shadow:0 2px 0 #2aa69a;
+}
+
+.contact-info{
+max-width:300px;
+}
+
+/* FOOTER */
+
+footer{
+border-top:3px solid black;
+padding:30px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+<span class="y">Y</span>
+<span class="milk">milk</span>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html">home</a></li>
+<li><a href="product.html">product</a></li>
+<li><a href="help.html">help</a></li>
+
+<div id="userBox"></div>
+</ul>
+</nav>
+
+</header>
+
+
+<section class="hero">
+<h1>CONTACT Y MILK</h1>
+</section>
+
+
+<section class="contact-container">
+
+<form onsubmit="sendMessage(event)">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="text" id="phone" placeholder="Phone" required>
+
+<textarea id="message" placeholder="Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+
+<div class="contact-info">
+
+<h3>Contact Info</h3>
+
+<p>📍 Rajasthan, India</p>
+
+<p>📞 +91 7877744797</p>
+
+<p>✉ info@ymilk.com</p>
+
+<p>🕒 Mon - Sat : 9AM - 6PM</p>
+
+</div>
+
+</section>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("currentUser"));
+
+let box = document.getElementById("userBox");
+
+if(user){
+box.innerHTML = `
+👤 ${user.name}
+<button onclick="logout()">Logout</button>
+`;
+}else{
+box.innerHTML = `
+<a href="user-login.html">Login</a>
+`;
+}
+
+function logout(){
+localStorage.removeItem("currentUser");
+location.reload();
+}
+
+</script>
+
+
+<script>
+
+function sendMessage(e){
+
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let phone = document.getElementById("phone").value;
+let message = document.getElementById("message").value;
+
+let text = `New Contact Message:%0A
+Name: ${name}%0A
+Email: ${email}%0A
+Phone: ${phone}%0A
+Message: ${message}`;
+
+let yourNumber = "7877744797";
+
+window.open(`https://wa.me/${yourNumber}?text=${text}`);
+
+}
+
+</script>
+<footer>
+<p>© 2026 Y Milk | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
